@@ -512,6 +512,13 @@ a,button{-webkit-tap-highlight-color:transparent}
   .hb-2{background:rgba(12,11,10,.25);backdrop-filter:blur(4px)}
 }
 
+
+/* mobile: freeze intro to the large viewport so in-app toolbars showing/hiding don't resize it */
+@media (max-width:700px){
+  .iv{height:200vh;height:200lvh;margin-bottom:-100vh;margin-bottom:-100lvh}
+  .iv-stick{height:100vh;height:100lvh}
+}
+
 /* inquire */
 .inquire{padding:clamp(80px,9vw,140px) var(--pad)}
 .inq{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,110px);align-items:start}
@@ -1120,7 +1127,7 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
       stick.style.transform = e > 0 ? `scale(${1 + .06*e})` : '';
       stick.style.filter = e > 0 ? `blur(${(e*10).toFixed(1)}px) saturate(${1 - .4*e})` : ''; } }
     const p = portrait ? clamp01(-r.top / vh) : clamp01(-r.top / span), t = portrait ? 0 : ease(clamp01(p / .88));
-    const s = Math.max(vw/1672, vh/941);
+    const s = Math.max(vw/1672, vh/941) * (portrait ? 1.12 : 1);
     const L = Math.min(0, Math.max(vw - 1672*s, vw/2 - PC.x*s)), T = (vh - 941*s)/2;
     const Z = portrait ? (vw/(PW*s)) * 1.35 : Math.max(vw/(PW*s), vh/(PH*s)) * 1.32;
     const k = s * (1 + (Z-1)*t);
@@ -1145,7 +1152,7 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
     if (r.bottom < 0 && !ivid.paused) ivid.pause(); else if (r.bottom >= 0 && ivid.paused && !reduce) ivid.play().catch(()=>{});
   }
   addEventListener('scroll', () => requestAnimationFrame(ivFrame), {passive:true});
-  addEventListener('resize', ivFrame); ivFrame();
+  let lastW = innerWidth; addEventListener('resize', () => { if (innerWidth !== lastW || innerWidth > 700){ lastW = innerWidth; ivFrame(); } }); ivFrame();
   cue.addEventListener('click', e => { e.preventDefault(); scrollTo({top: iv.offsetHeight - innerHeight, behavior: reduce ? 'auto' : 'smooth'}); });
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !heroDone){ heroDone = true; go(); } }), {threshold:.4}).observe(tri);
 
