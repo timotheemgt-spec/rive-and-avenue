@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://timotheemgt-spec.github.io/rive-and-avenue/sitemap.xml
