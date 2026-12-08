@@ -494,6 +494,24 @@ a,button{-webkit-tap-highlight-color:transparent}
   .how{padding:70px 0}
 }
 
+
+/* mobile hero + intro fix */
+@media (max-width:700px){
+  .iv{background:#0d0c0a}
+  .iv-edge::before{display:none}
+  .tri{grid-template-columns:1fr}
+  .tri figure:nth-child(1),.tri figure:nth-child(3){display:none}
+  .tri figure:nth-child(2) img{transition-delay:0s}
+  .hero-foot{display:none}
+  .tri{height:82svh}
+  .hero-text{justify-content:flex-end;padding:0 22px calc(30px + var(--pad))}
+  .hero-text h1{font-size:clamp(28px,8.4vw,38px)}
+  .hero-text p{font-size:15px;margin-top:14px}
+  .hero-cta{flex-direction:column;align-items:stretch;width:100%;max-width:300px;gap:10px;margin-top:22px}
+  .hb{justify-content:center;min-height:48px;font-size:10.5px}
+  .hb-2{background:rgba(12,11,10,.25);backdrop-filter:blur(4px)}
+}
+
 /* inquire */
 .inquire{padding:clamp(80px,9vw,140px) var(--pad)}
 .inq{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,110px);align-items:start}
@@ -1096,9 +1114,11 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
     const portrait = vw < vh;
     const r = iv.getBoundingClientRect(), span = Math.max(1, iv.offsetHeight - 2*vh);
     { const over = portrait ? -r.top : (-r.top - span), q = clamp01(over / (vh * .6)), e = q*q*(3-2*q);
+      if (portrait){ stick.style.opacity='1'; stick.style.transform=''; stick.style.filter = e > 0 ? `brightness(${1 - .45*e})` : ''; }
+      else {
       stick.style.opacity = String(1 - e);
       stick.style.transform = e > 0 ? `scale(${1 + .06*e})` : '';
-      stick.style.filter = e > 0 ? `blur(${(e*10).toFixed(1)}px) saturate(${1 - .4*e})` : ''; }
+      stick.style.filter = e > 0 ? `blur(${(e*10).toFixed(1)}px) saturate(${1 - .4*e})` : ''; } }
     const p = portrait ? clamp01(-r.top / vh) : clamp01(-r.top / span), t = portrait ? 0 : ease(clamp01(p / .88));
     const s = Math.max(vw/1672, vh/941);
     const L = Math.min(0, Math.max(vw - 1672*s, vw/2 - PC.x*s)), T = (vh - 941*s)/2;
