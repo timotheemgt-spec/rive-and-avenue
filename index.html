@@ -444,6 +444,40 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 @media (prefers-reduced-motion: reduce){.mview img,.mdesc,.mbtn{transition:none}}
 
+
+/* ---- UX pass: clarity of the offer ---- */
+.nav-cta{border:1px solid var(--ink);padding:12px 18px!important;color:var(--ink)!important;transition:background .3s,color .3s!important}
+.nav-cta:hover{background:var(--ink);color:var(--bg)!important}
+.hero-cta{display:flex;gap:14px;margin-top:30px;pointer-events:auto;opacity:0;transition:opacity 1.4s ease 1.8s;flex-wrap:wrap;justify-content:center}
+.tri.in ~ .hero-text .hero-cta{opacity:1}
+.hb{font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;min-height:50px;padding:0 28px;display:inline-flex;align-items:center;transition:background .3s,color .3s,border-color .3s}
+.hb-1{background:#FBF8F3;color:var(--ink)}
+.hb-1:hover{background:var(--red);color:#fff}
+.hb-2{border:1px solid rgba(251,248,243,.8);color:#FBF8F3}
+.hb-2:hover{background:#FBF8F3;color:var(--ink)}
+.how{padding:clamp(70px,8vw,120px) 0}
+.hsteps{list-style:none;margin:0 auto;padding:0 var(--pad);max-width:1600px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,48px);counter-reset:s}
+.hsteps li{border-top:1px solid var(--ink);padding-top:22px}
+.hn{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--red)}
+.hsteps h3{margin:14px 0 10px;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2vw,32px);line-height:1.1}
+.hsteps p{margin:0;font-size:15px;line-height:1.7;color:#55504A;max-width:34ch}
+.mcta{display:none}
+@media (max-width:900px){
+  .nav-cta{display:none}
+  .hsteps{grid-template-columns:1fr 1fr;row-gap:36px}
+  .mcta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:0 22px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:11px;letter-spacing:.24em;text-transform:uppercase;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.7,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .mcta.show{transform:none}
+  .mcta i{font-style:normal;font-size:16px}
+}
+@media (max-width:700px){
+  .hero-cta{margin-top:22px;gap:10px}
+  .hb{min-height:46px;padding:0 18px;font-size:10px}
+  .hsteps{grid-template-columns:1fr 1fr;column-gap:18px;row-gap:28px}
+  .hsteps h3{font-size:21px;margin:10px 0 8px}
+  .hsteps p{font-size:13.5px;line-height:1.6}
+  .how{padding:70px 0}
+}
+
 /* inquire */
 .inquire{padding:clamp(80px,9vw,140px) var(--pad)}
 .inq{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,110px);align-items:start}
@@ -593,19 +627,20 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
   <nav class="nav" aria-label="Main">
     <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
     <ul class="l">
-      <li><a class="cap" href="#about" data-i18n="nAbout">About</a></li>
-            <li><a class="cap" href="#offerings" data-i18n="nOff">Offerings</a></li>
+      <li><a class="cap" href="#offerings" data-i18n="nOff">Offerings</a></li>
+      <li><a class="cap" href="#stories" data-i18n="nGal">Stories</a></li>
     </ul>
     <a class="brand" href="#top" aria-label="Rive &amp; Avenue — home"><span class="sig">Rive <span class="amp">&amp;</span> Avenue</span></a>
     <ul>
-      <li><a class="cap" href="#stories" data-i18n="nGal">Stories</a></li>
-      <li><a class="cap" href="#inquire" data-i18n="nInq">Inquire</a></li>
+      <li><a class="cap" href="#about" data-i18n="nAbout">About</a></li>
+      <li><a class="cap nav-cta" href="#inquire" data-i18n="cta">Check your date</a></li>
     </ul>
     <div class="langs" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="es">ES</button></div>
   </nav>
 </header>
+<a class="mcta" id="mcta" href="#inquire"><span data-i18n="cta">Check your date</span><i aria-hidden="true">→</i></a>
 <div class="mnav" id="mnav">
-  <a class="cap" href="#about" data-i18n="nAbout">About</a><a class="cap" href="#offerings" data-i18n="nOff">Offerings</a><a class="cap" href="#stories" data-i18n="nGal">Stories</a><a class="cap" href="#faq" data-i18n="nFaq">Questions</a><a class="cap" href="#inquire" data-i18n="nInq">Inquire</a>
+  <a class="cap" href="#offerings" data-i18n="nOff">Offerings</a><a class="cap" href="#how" data-i18n="nHow">How it works</a><a class="cap" href="#stories" data-i18n="nGal">Stories</a><a class="cap" href="#about" data-i18n="nAbout">About</a><a class="cap" href="#faq" data-i18n="nFaq">Questions</a><a class="cap" href="#inquire" data-i18n="nInq">Inquire</a>
 </div>
 
 <main id="top">
@@ -618,6 +653,7 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
     <div class="hero-text">
       <h1 id="h1" data-i18n-html="h1">Where <em>memories</em> live beyond time</h1>
       <p data-i18n="sub">Wedding photography &amp; film</p>
+      <div class="hero-cta"><a class="hb hb-1" href="#offerings" data-i18n="heroB1">See the collections</a><a class="hb hb-2" href="#inquire" data-i18n="cta">Check your date</a></div>
     </div>
     <div class="hero-foot">
       <span class="cap">Paris · Cannes · Saint-Tropez · London · Barcelona · New York · Miami · Los Angeles</span>
@@ -676,6 +712,19 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
       <figure class="mview" aria-hidden="true"><img id="mviewImg" src="img/shoot_4.jpg" alt=""><figcaption class="cap"><span data-i18n="offAll">Every collection includes edited photographs, a private gallery and a film.</span></figcaption></figure>
     </div>
     <p class="mfoot"><span data-i18n="offTail">Not sure which one fits?</span> <a class="cap" href="#inquire" data-i18n="cta">Check your date</a></p>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="h-how">
+    <div class="sec-head">
+      <h2 id="h-how" data-i18n-html="hwH">How it <em>works</em></h2>
+      <span class="cap" data-i18n="hwK">Four simple steps</span>
+    </div>
+    <ol class="hsteps">
+      <li class="rv"><span class="hn">01</span><h3 data-i18n="hw1t"></h3><p data-i18n="hw1p"></p></li>
+      <li class="rv"><span class="hn">02</span><h3 data-i18n="hw2t"></h3><p data-i18n="hw2p"></p></li>
+      <li class="rv"><span class="hn">03</span><h3 data-i18n="hw3t"></h3><p data-i18n="hw3p"></p></li>
+      <li class="rv"><span class="hn">04</span><h3 data-i18n="hw4t"></h3><p data-i18n="hw4p"></p></li>
+    </ol>
   </section>
 
   <section class="story" id="about" aria-labelledby="h-story">
@@ -760,6 +809,8 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
       <details class="rv"><summary><span class="qn">04</span><span data-i18n="q4">When do we receive our images?</span><i aria-hidden="true">+</i></summary><p data-i18n="a4"></p></details>
       <details class="rv"><summary><span class="qn">05</span><span data-i18n="q5">How do we save our date?</span><i aria-hidden="true">+</i></summary><p data-i18n="a5"></p></details>
       <details class="rv"><summary><span class="qn">06</span><span data-i18n="q6">Do you do both photo and film?</span><i aria-hidden="true">+</i></summary><p data-i18n="a6"></p></details>
+      <details class="rv"><summary><span class="qn">07</span><span data-i18n="q7">How much does a collection cost?</span><i aria-hidden="true">+</i></summary><p data-i18n="a7"></p></details>
+      <details class="rv"><summary><span class="qn">08</span><span data-i18n="q8">Can we adapt a collection?</span><i aria-hidden="true">+</i></summary><p data-i18n="a8"></p></details>
     </div>
   </section>
 
@@ -797,7 +848,7 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
         <div class="f"><label for="c" data-i18n="fCity">Destination</label>
           <select id="c"><option>Paris</option><option>Cannes</option><option>Saint-Tropez</option><option>London</option><option>Barcelona</option><option>New York</option><option>Miami</option><option>Los Angeles</option><option value="other" data-i18n="else">Elsewhere</option></select></div>
         <div class="f"><label for="s" data-i18n="fServ">Offering</label>
-          <select id="s"><option data-i18n="o1">Wedding day</option><option data-i18n="o2">Elopement</option><option data-i18n="o3">Engagement</option><option data-i18n="o4">Signature</option></select></div>
+          <select id="s"><option data-i18n="o1">Wedding day</option><option data-i18n="o2">Elopement</option><option data-i18n="o3">Engagement</option><option data-i18n="o4">Signature</option><option value="unsure" data-i18n="oNs">Not sure yet</option></select></div>
         <div class="f full"><label for="m" data-i18n="fMsg">Your story</label><textarea id="m" data-ph="phMsg" placeholder="The venue, the mood, what matters most to you…"></textarea></div>
         <div class="send">
           <button type="submit" data-i18n="fSend">Send our request</button>
@@ -886,6 +937,18 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
     f4:['3 days · Photo & film · Welcome dinner to brunch','3 jours · Photo & film · Du dîner au brunch','3 días · Foto y cine · De la cena al brunch'],
     offAll:['Every collection includes hand-edited photographs, a private gallery and a planning call.','Chaque collection inclut des photos retouchées à la main, une galerie privée et un appel de préparation.','Cada colección incluye fotos editadas a mano, una galería privada y una llamada de preparación.'],
     offTail:['Not sure which one fits? Tell us about your day.','Vous hésitez ? Parlez-nous de votre journée.','¿No sabéis cuál elegir? Contadnos vuestro día.'],
+    nHow:['How it works','Comment ça se passe','Cómo funciona'],
+    heroB1:['See the collections','Voir les collections','Ver las colecciones'],
+    hwH:['How it <em>works</em>','Comment ça <em>se passe</em>','Cómo <em>funciona</em>'], hwK:['Four simple steps','Quatre étapes simples','Cuatro pasos sencillos'],
+    hw1t:['You write to us','Vous nous écrivez','Nos escribís'], hw1p:['Your date, your place, a few words about you. We reply within 48 hours with our availability.','Votre date, votre lieu, quelques mots sur vous. Nous répondons sous 48 h avec nos disponibilités.','Vuestra fecha, vuestro lugar, unas palabras sobre vosotros. Respondemos en 48 h con nuestra disponibilidad.'],
+    hw2t:['We talk','On s’appelle','Hablamos'], hw2p:['A video call to get to know each other and choose the collection that fits your day.','Un appel vidéo pour faire connaissance et choisir la collection qui correspond à votre journée.','Una videollamada para conocernos y elegir la colección que encaja con vuestro día.'],
+    hw3t:['Your date is saved','Votre date est réservée','Vuestra fecha queda reservada'], hw3p:['A simple contract and a deposit secure your date. Then we prepare the timeline together.','Un contrat simple et un acompte bloquent votre date. Ensuite, nous préparons le planning ensemble.','Un contrato sencillo y una señal aseguran vuestra fecha. Después preparamos juntos el horario.'],
+    hw4t:['The day, then the story','Le jour J, puis l’histoire','El día, y luego la historia'], hw4p:['We capture your day discreetly. Your teaser arrives within 7 days, then your gallery and your film.','Nous capturons votre journée en toute discrétion. Votre teaser arrive sous 7 jours, puis votre galerie et votre film.','Capturamos vuestro día con discreción. El teaser llega en 7 días, después la galería y la película.'],
+    q7:['How much does a collection cost?','Combien coûte une collection ?','¿Cuánto cuesta una colección?'],
+    a7:['It depends on the date, the place and the length of the day. Send us your date: within 48 hours we reply with a detailed proposal, with no commitment.','Cela dépend de la date, du lieu et de la durée de la journée. Envoyez-nous votre date : sous 48 h, nous vous répondons avec une proposition détaillée, sans engagement.','Depende de la fecha, del lugar y de la duración del día. Enviadnos vuestra fecha: en 48 h os respondemos con una propuesta detallada, sin compromiso.'],
+    q8:['Can we adapt a collection?','Peut-on adapter une collection ?','¿Podemos adaptar una colección?'],
+    a8:['Of course. Every collection can be tailored: more hours, an heirloom album, a third camera, an extra event.','Bien sûr. Chaque collection peut être ajustée : plus d’heures, un album relié, une troisième caméra, un événement en plus.','Claro. Cada colección se puede ajustar: más horas, un álbum encuadernado, una tercera cámara, un evento extra.'],
+    oNs:['Not sure yet','Je ne sais pas encore','Todavía no lo sé'],
     discover:['Discover the collection →','Découvrir la collection →','Descubrir la colección →'],
     o4:['Signature','Signature','Signature'], o4p:['Your destination wedding told as one story: the welcome dinner, the wedding day and the day after.','Votre mariage à destination raconté comme une seule histoire : le dîner de bienvenue, le jour J et le lendemain.','Vuestra boda en destino contada como una sola historia: la cena de bienvenida, el día de la boda y el día después.'],
     love:['with love','avec amour','con amor'],
@@ -1135,6 +1198,12 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
   function openCol(i){ cFocus = document.activeElement; renderCol(i); cview.hidden = false; document.body.classList.add('noscroll'); cview.scrollTop = 0; requestAnimationFrame(() => cview.classList.add('on')); cview.focus({preventScroll:true}); }
   function closeCol(){ cview.classList.remove('on'); document.body.classList.remove('noscroll'); setTimeout(() => { cview.hidden = true; }, reduce ? 0 : 450); if (cFocus) cFocus.focus({preventScroll:true}); ccur = -1; }
   document.querySelectorAll('[data-col]').forEach(b => b.onclick = () => openCol(+b.dataset.col));
+
+  // ---- mobile sticky CTA: after hero, hidden near the form/footer
+  (() => { const b=document.getElementById('mcta'), hero=document.querySelector('.hero'), inq=document.getElementById('inquire'), ft=document.querySelector('footer'); if(!b) return;
+    let pastHero=false, nearEnd=false; const upd=()=>b.classList.toggle('show',pastHero&&!nearEnd);
+    new IntersectionObserver(([e])=>{ pastHero=!e.isIntersecting && e.boundingClientRect.top<0; upd(); }).observe(hero);
+    const io=new IntersectionObserver(es=>{ nearEnd=es.some(e=>e.isIntersecting)||[inq,ft].some(el=>el&&el.getBoundingClientRect().top<innerHeight); upd(); }); [inq,ft].forEach(el=>el&&io.observe(el)); })();
   // ---- offerings menu: hover/focus swaps the preview
   (() => {
     const rows=[...document.querySelectorAll('.mrow')], im=document.getElementById('mviewImg'); if(!im) return;
