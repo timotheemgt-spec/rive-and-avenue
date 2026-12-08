@@ -405,6 +405,45 @@ a,button{-webkit-tap-highlight-color:transparent}
 .offer .price{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:19px;text-decoration:none;color:var(--ink);align-self:flex-start;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
 .offer .price:hover{color:var(--red);border-color:var(--red)}
 
+
+/* offerings — menu (v2) */
+.offers{padding:clamp(70px,8vw,120px) 0 clamp(60px,6vw,96px)}
+.menu{max-width:1600px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(32px,5vw,90px);align-items:start}
+.mlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.mrow{border-bottom:1px solid var(--line)}
+.mbtn{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:54px 1.25fr 1fr 28px;grid-template-areas:"num name facts arw" "num desc desc arw";column-gap:clamp(14px,2vw,32px);row-gap:8px;align-items:baseline;padding:clamp(18px,1.8vw,26px) 0;transition:padding .45s cubic-bezier(.2,.7,.2,1)}
+.mbtn:focus-visible{outline:1px solid var(--red);outline-offset:4px}
+.mthumb{display:none}
+.mnum{grid-area:num;color:var(--red)}
+.mname{grid-area:name;display:flex;flex-direction:column;gap:6px}
+.mtag{color:var(--mute)}
+.mh{font-family:var(--serif);font-weight:300;font-size:clamp(32px,3vw,50px);line-height:1;color:var(--ink);transition:font-style .3s,color .3s}
+.mfacts{grid-area:facts;color:var(--ink);line-height:1.9}
+.mdesc{grid-area:desc;font-family:var(--serif);font-size:clamp(16px,1.2vw,19px);line-height:1.55;color:#55504A;max-width:56ch;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease}
+.marw{grid-area:arw;justify-self:end;font-size:20px;color:var(--ink);transition:transform .4s,color .3s}
+.mrow.on .mh,.mbtn:hover .mh{font-style:italic}
+.mrow.on .mdesc{max-height:120px;opacity:1}
+.mrow.on .marw,.mbtn:hover .marw{transform:translateX(6px);color:var(--red)}
+.mview{position:sticky;top:90px;margin:0;aspect-ratio:4/5;overflow:hidden;background:#E7E1D7}
+.mview img{width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.mview img.fade{opacity:0;transform:scale(1.03)}
+.mview figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.45));line-height:1.6}
+.mfoot{max-width:1600px;margin:clamp(30px,3vw,48px) auto 0;padding:0 var(--pad);font-family:var(--serif);font-style:italic;font-size:19px;color:#55504A;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.mfoot a{color:var(--ink);font-style:normal;border-bottom:1px solid var(--ink);padding-bottom:2px}
+@media (max-width:900px){
+  .menu{grid-template-columns:1fr}
+  .mview{display:none}
+  .mbtn{grid-template-columns:76px 1fr 20px;grid-template-areas:"thumb name arw" "thumb facts arw";row-gap:6px;align-items:center;padding:16px 0}
+  .mthumb{display:block;grid-area:thumb;width:76px;aspect-ratio:4/5;overflow:hidden;background:#E7E1D7;align-self:start}
+  .mthumb img{width:100%;height:100%;object-fit:cover}
+  .mnum,.mdesc{display:none}
+  .mh{font-size:30px}
+  .mfacts{font-size:11px;line-height:1.6}
+  .marw{align-self:center}
+  .mfoot{font-size:17px}
+}
+@media (prefers-reduced-motion: reduce){.mview img,.mdesc,.mbtn{transition:none}}
+
 /* inquire */
 .inquire{padding:clamp(80px,9vw,140px) var(--pad)}
 .inq{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,110px);align-items:start}
@@ -586,6 +625,59 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
     </div>
   </section>
 
+  <section class="offers" id="offerings" aria-labelledby="h-off">
+    <div class="sec-head">
+      <h2 id="h-off" data-i18n-html="offH">The <em>offerings</em></h2>
+      <span class="cap" data-i18n="offK">Photo &amp; film, as a team</span>
+    </div>
+    <div class="menu">
+      <ol class="mlist" id="mlist">
+      <li class="mrow on" data-img="shoot_4">
+        <button type="button" class="mbtn" data-col="0" aria-haspopup="dialog">
+          <span class="mthumb"><img loading="lazy" src="img/m/shoot_4.jpg" alt=""></span>
+          <span class="mnum cap">I</span>
+          <span class="mname"><span class="mtag cap" data-i18n="t1"></span><span class="mh" data-i18n="o1"></span></span>
+          <span class="mfacts cap" data-i18n="f1"></span>
+          <span class="mdesc" data-i18n="o1p"></span>
+          <span class="marw" aria-hidden="true">→</span>
+        </button>
+      </li>
+      <li class="mrow" data-img="img_8877">
+        <button type="button" class="mbtn" data-col="1" aria-haspopup="dialog">
+          <span class="mthumb"><img loading="lazy" src="img/m/img_8877.jpg" alt=""></span>
+          <span class="mnum cap">II</span>
+          <span class="mname"><span class="mtag cap" data-i18n="t2"></span><span class="mh" data-i18n="o2"></span></span>
+          <span class="mfacts cap" data-i18n="f2"></span>
+          <span class="mdesc" data-i18n="o2p"></span>
+          <span class="marw" aria-hidden="true">→</span>
+        </button>
+      </li>
+      <li class="mrow" data-img="n_dsc08047">
+        <button type="button" class="mbtn" data-col="2" aria-haspopup="dialog">
+          <span class="mthumb"><img loading="lazy" src="img/m/n_dsc08047.jpg" alt=""></span>
+          <span class="mnum cap">III</span>
+          <span class="mname"><span class="mtag cap" data-i18n="t3"></span><span class="mh" data-i18n="o3"></span></span>
+          <span class="mfacts cap" data-i18n="f3"></span>
+          <span class="mdesc" data-i18n="o3p"></span>
+          <span class="marw" aria-hidden="true">→</span>
+        </button>
+      </li>
+      <li class="mrow" data-img="dsc07009">
+        <button type="button" class="mbtn" data-col="3" aria-haspopup="dialog">
+          <span class="mthumb"><img loading="lazy" src="img/m/dsc07009.jpg" alt=""></span>
+          <span class="mnum cap">IV</span>
+          <span class="mname"><span class="mtag cap" data-i18n="t4"></span><span class="mh" data-i18n="o4"></span></span>
+          <span class="mfacts cap" data-i18n="f4"></span>
+          <span class="mdesc" data-i18n="o4p"></span>
+          <span class="marw" aria-hidden="true">→</span>
+        </button>
+      </li>
+      </ol>
+      <figure class="mview" aria-hidden="true"><img id="mviewImg" src="img/shoot_4.jpg" alt=""><figcaption class="cap"><span data-i18n="offAll">Every collection includes edited photographs, a private gallery and a film.</span></figcaption></figure>
+    </div>
+    <p class="mfoot"><span data-i18n="offTail">Not sure which one fits?</span> <a class="cap" href="#inquire" data-i18n="cta">Check your date</a></p>
+  </section>
+
   <section class="story" id="about" aria-labelledby="h-story">
     <div class="s1 vpage">
       <figure class="s1-img print rv"><i class="tape t1"></i><i class="tape t2"></i><img loading="lazy" src="img/x_new2.jpg" alt="A smiling bride in a white satin dress, vintage flash" style="object-position:center 30%"><figcaption class="script red" data-i18n="vCap">the first dance</figcaption></figure>
@@ -654,43 +746,6 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
         </li>
       <li class="card soon"><div><span class="cap">N° 05</span><span class="card-t script red" data-i18n="soon">your story, next</span><a class="cap" href="#inquire" data-i18n="cta">Check your date</a></div></li>
     </ol>
-  </section>
-
-  <section class="offers" id="offerings" aria-labelledby="h-off">
-    <div class="sec-head">
-      <h2 id="h-off" data-i18n-html="offH">The <em>offerings</em></h2>
-      <span class="cap" data-i18n="offK">Photo &amp; film, as a team</span>
-    </div>
-    <div class="olist">
-      <article class="offer rv">
-        <figure><img loading="lazy" src="img/shoot_4.jpg" srcset="img/m/shoot_4.jpg 900w, img/shoot_4.jpg 1800w" sizes="(max-width: 700px) 100vw, 50vw" alt=""></figure>
-        <span class="cap n">I</span>
-        <h3 data-i18n="o1">Wedding day</h3>
-        <p data-i18n="o1p">Ten hours of photography and film by our team, a cinematic film, a teaser within 7 days and a private online gallery.</p>
-        <button type="button" class="price" data-col="0" data-i18n="discover">Discover the collection →</button>
-      </article>
-      <article class="offer rv">
-        <figure><img loading="lazy" src="img/img_8877.jpg" srcset="img/m/img_8877.jpg 900w, img/img_8877.jpg 1800w" sizes="(max-width: 700px) 100vw, 50vw" alt=""></figure>
-        <span class="cap n">II</span>
-        <h3 data-i18n="o2">Elopement</h3>
-        <p data-i18n="o2p">An intimate ceremony for two — on a riverbank, an avenue, or anywhere that means something to you.</p>
-        <button type="button" class="price" data-col="1" data-i18n="discover">Discover the collection →</button>
-      </article>
-      <article class="offer rv">
-        <figure><img loading="lazy" src="img/n_dsc08047.jpg" srcset="img/m/n_dsc08047.jpg 900w, img/n_dsc08047.jpg 1800w" sizes="(max-width: 700px) 100vw, 50vw" alt=""></figure>
-        <span class="cap n">III</span>
-        <h3 data-i18n="o3">Engagement</h3>
-        <p data-i18n="o3p">A slow walk through the city before the big day, to feel at ease in front of the camera.</p>
-        <button type="button" class="price" data-col="2" data-i18n="discover">Discover the collection →</button>
-      </article>
-      <article class="offer rv">
-        <figure><img loading="lazy" src="img/dsc07009.jpg" srcset="img/m/dsc07009.jpg 900w, img/dsc07009.jpg 1800w" sizes="(max-width: 700px) 100vw, 50vw" alt=""></figure>
-        <span class="cap n">IV</span>
-        <h3 data-i18n="o4">Signature</h3>
-        <p data-i18n="o4p">Your destination wedding told as one story: the welcome dinner, the wedding day and the day after.</p>
-        <button type="button" class="price" data-col="3" data-i18n="discover">Discover the collection →</button>
-      </article>
-    </div>
   </section>
 
   <section class="faq" id="faq" aria-labelledby="h-faq">
@@ -824,6 +879,13 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
     st4p:['A black tie by the sea, the wind in her hair and the whole Mediterranean behind them.','Un nœud papillon noir au bord de la mer, le vent dans ses cheveux et toute la Méditerranée derrière eux.','Una pajarita negra junto al mar, el viento en su pelo y todo el Mediterráneo detrás.'],
     vCap:['the first dance','la première danse','el primer baile'], vSt:['Est. Paris','Fondé à Paris','Fundado en París'],
     vTxt:['A laugh across a crowded room, a hand that finds another. We keep these moments the way they used to be kept: printed, held, passed from one hand to the next.','Un rire à travers la salle, une main qui en trouve une autre. Nous gardons ces instants comme on les gardait autrefois : imprimés, tenus, passés de main en main.','Una risa al otro lado de la sala, una mano que encuentra otra. Guardamos estos momentos como se guardaban antes: impresos, sostenidos, pasados de mano en mano.'],
+    t1:['Most booked','La plus choisie','La más elegida'], t2:['For two','À deux','Para dos'], t3:['Before the day','Avant le jour J','Antes del día'], t4:['Our recommendation','Notre recommandation','Nuestra recomendación'],
+    f1:['10 hours · Photo & film · 2 of us','10 heures · Photo & film · 2 d’entre nous','10 horas · Foto y cine · 2 de nosotros'],
+    f2:['4 hours · Photo & film · Place of your choice','4 heures · Photo & film · Lieu de votre choix','4 horas · Foto y cine · Lugar a elegir'],
+    f3:['2 hours · Photo · City walk','2 heures · Photo · Balade en ville','2 horas · Foto · Paseo urbano'],
+    f4:['3 days · Photo & film · Welcome dinner to brunch','3 jours · Photo & film · Du dîner au brunch','3 días · Foto y cine · De la cena al brunch'],
+    offAll:['Every collection includes hand-edited photographs, a private gallery and a planning call.','Chaque collection inclut des photos retouchées à la main, une galerie privée et un appel de préparation.','Cada colección incluye fotos editadas a mano, una galería privada y una llamada de preparación.'],
+    offTail:['Not sure which one fits? Tell us about your day.','Vous hésitez ? Parlez-nous de votre journée.','¿No sabéis cuál elegir? Contadnos vuestro día.'],
     discover:['Discover the collection →','Découvrir la collection →','Descubrir la colección →'],
     o4:['Signature','Signature','Signature'], o4p:['Your destination wedding told as one story: the welcome dinner, the wedding day and the day after.','Votre mariage à destination raconté comme une seule histoire : le dîner de bienvenue, le jour J et le lendemain.','Vuestra boda en destino contada como una sola historia: la cena de bienvenida, el día de la boda y el día después.'],
     love:['with love','avec amour','con amor'],
@@ -1073,6 +1135,16 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
   function openCol(i){ cFocus = document.activeElement; renderCol(i); cview.hidden = false; document.body.classList.add('noscroll'); cview.scrollTop = 0; requestAnimationFrame(() => cview.classList.add('on')); cview.focus({preventScroll:true}); }
   function closeCol(){ cview.classList.remove('on'); document.body.classList.remove('noscroll'); setTimeout(() => { cview.hidden = true; }, reduce ? 0 : 450); if (cFocus) cFocus.focus({preventScroll:true}); ccur = -1; }
   document.querySelectorAll('[data-col]').forEach(b => b.onclick = () => openCol(+b.dataset.col));
+  // ---- offerings menu: hover/focus swaps the preview
+  (() => {
+    const rows=[...document.querySelectorAll('.mrow')], im=document.getElementById('mviewImg'); if(!im) return;
+    let cur='shoot_4', t;
+    const set = r => { rows.forEach(x=>x.classList.toggle('on',x===r)); const k=r.dataset.img; if(k===cur) return; cur=k;
+      im.classList.add('fade'); clearTimeout(t); t=setTimeout(()=>{ im.src='img/'+k+'.jpg'; im.onload=()=>im.classList.remove('fade'); },220); };
+    rows.forEach(r=>{ r.addEventListener('mouseenter',()=>set(r)); r.addEventListener('focusin',()=>set(r)); });
+    rows.forEach(r=>{ const i=new Image(); i.src='img/'+r.dataset.img+'.jpg'; });
+  })();
+
   document.getElementById('cvClose').onclick = closeCol;
   addEventListener('keydown', e => { if (!cview.hidden && e.key === 'Escape') closeCol(); });
 
