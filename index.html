@@ -519,6 +519,30 @@ a,button{-webkit-tap-highlight-color:transparent}
   .iv-stick{height:100vh;height:100lvh}
 }
 
+
+/* instagram */
+.ig{padding:clamp(70px,8vw,120px) 0 clamp(40px,5vw,80px);text-align:center}
+.ig-head{max-width:640px;margin:0 auto;padding:0 var(--pad)}
+.ig-head .cap{color:var(--mute)}
+.ig-head h2{margin:16px 0 0;font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(40px,5.4vw,84px);line-height:1}
+.ig-head h2 a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 100%/0 1px no-repeat;transition:background-size .5s}
+.ig-head h2 a:hover{background-size:100% 1px;color:var(--red)}
+.ig-head p{margin:20px auto 0;max-width:44ch;font-family:var(--serif);font-size:clamp(17px,1.3vw,20px);line-height:1.55;color:#55504A}
+.ig-btn{margin-top:28px;display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:0 26px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:11px;letter-spacing:.24em;text-transform:uppercase;transition:background .3s,color .3s}
+.ig-btn:hover{background:var(--ink);color:var(--bg)}
+.ig-btn i{font-style:normal;font-size:14px;letter-spacing:0}
+.ig-grid{margin:clamp(40px,5vw,72px) auto 0;max-width:1600px;padding:0 var(--pad);display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,.8vw,12px)}
+.ig-t{display:block;aspect-ratio:1;overflow:hidden;background:#E7E1D7}
+.ig-t img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .5s}
+.ig-t:hover img{transform:scale(1.05);filter:saturate(1)}
+.nav-ig{opacity:.75}
+.nav-ig:hover{opacity:1;color:var(--red)!important}
+@media (max-width:1100px){.nav-ig{display:none}}
+@media (max-width:700px){
+  .ig-grid{grid-template-columns:repeat(3,1fr);gap:4px;padding:0 4px}
+  .ig-head h2{font-size:clamp(38px,11vw,52px)}
+}
+
 /* inquire */
 .inquire{padding:clamp(80px,9vw,140px) var(--pad)}
 .inq{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,110px);align-items:start}
@@ -681,7 +705,7 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
 </header>
 <a class="mcta" id="mcta" href="#inquire"><span data-i18n="cta">Check your date</span><i aria-hidden="true">→</i></a>
 <div class="mnav" id="mnav">
-  <a class="cap" href="#offerings" data-i18n="nOff">Offerings</a><a class="cap" href="#how" data-i18n="nHow">How it works</a><a class="cap" href="#stories" data-i18n="nGal">Stories</a><a class="cap" href="#about" data-i18n="nAbout">About</a><a class="cap" href="#faq" data-i18n="nFaq">Questions</a><a class="cap" href="#inquire" data-i18n="nInq">Inquire</a>
+  <a class="cap" href="#offerings" data-i18n="nOff">Offerings</a><a class="cap" href="#how" data-i18n="nHow">How it works</a><a class="cap" href="#stories" data-i18n="nGal">Stories</a><a class="cap" href="#about" data-i18n="nAbout">About</a><a class="cap" href="#faq" data-i18n="nFaq">Questions</a><a class="cap" href="https://www.instagram.com/riveandavenue/" target="_blank" rel="noopener">Instagram @riveandavenue</a><a class="cap" href="#inquire" data-i18n="nInq">Inquire</a>
 </div>
 
 <main id="top">
@@ -855,6 +879,23 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
     </div>
   </section>
 
+  <section class="ig" id="instagram" aria-labelledby="h-ig">
+    <div class="ig-head rv">
+      <span class="cap" data-i18n="igK">Follow along</span>
+      <h2 id="h-ig"><a href="https://www.instagram.com/riveandavenue/" target="_blank" rel="noopener">@riveandavenue</a></h2>
+      <p data-i18n="igP">Our latest weddings, the moments in between, and the places we love. Our DMs are open too.</p>
+      <a class="ig-btn" href="https://www.instagram.com/riveandavenue/" target="_blank" rel="noopener"><span data-i18n="igB">Follow us on Instagram</span><i aria-hidden="true">↗</i></a>
+    </div>
+    <div class="ig-grid">
+      <a class="ig-t" href="https://www.instagram.com/riveandavenue/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/m/dsc06729.jpg" alt=""></a>
+      <a class="ig-t" href="https://www.instagram.com/riveandavenue/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/m/n_dsc08015.jpg" alt=""></a>
+      <a class="ig-t" href="https://www.instagram.com/riveandavenue/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/m/dsc07042.jpg" alt=""></a>
+      <a class="ig-t" href="https://www.instagram.com/riveandavenue/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/m/img_8875.jpg" alt=""></a>
+      <a class="ig-t" href="https://www.instagram.com/riveandavenue/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/m/dsc06994.jpg" alt=""></a>
+      <a class="ig-t" href="https://www.instagram.com/riveandavenue/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img loading="lazy" src="img/m/shoot_3.jpg" alt=""></a>
+    </div>
+  </section>
+
   <section class="inquire" id="inquire" aria-labelledby="h-inq">
     <div class="inq">
       <div class="inq-intro rv">
@@ -917,7 +958,7 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
   <p class="sign-big rv" aria-label="Rive &amp; Avenue">Rive <span class="amp" aria-hidden="true">&amp;</span> Avenue</p>
   <p class="tag" style="margin-top:18px" data-i18n="h1t">Where memories live beyond time</p>
-  <div class="row cap"><a href="#stories" data-i18n="nGal">Stories</a><a href="#offerings" data-i18n="nOff">Offerings</a><a href="#inquire" data-i18n="nInq">Inquire</a><a href="https://www.instagram.com/riveandavenue/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="row cap"><a href="#stories" data-i18n="nGal">Stories</a><a href="#offerings" data-i18n="nOff">Offerings</a><a href="#inquire" data-i18n="nInq">Inquire</a><a href="https://www.instagram.com/riveandavenue/" target="_blank" rel="noopener">Instagram @riveandavenue</a></div>
   <div class="legal"><span>© 2026 Rive &amp; Avenue</span><span>Paris · Cannes · Saint-Tropez · London · Barcelona · New York · Miami · Los Angeles</span><span data-i18n="legal">Legal notice</span></div>
 </footer>
 
@@ -980,6 +1021,9 @@ footer .legal{margin-top:50px;display:flex;justify-content:space-between;color:v
     offTail:['Not sure which one fits? Tell us about your day.','Vous hésitez ? Parlez-nous de votre journée.','¿No sabéis cuál elegir? Contadnos vuestro día.'],
     mTitle:['Paris Destination Wedding Photographer & Videographer | Rive & Avenue','Photographe & vidéaste de mariage à Paris et sur la Côte d’Azur | Rive & Avenue','Fotógrafo y videógrafo de bodas en París y la Costa Azul | Rive & Avenue'],
     mDesc:['Luxury destination wedding photography and film in Paris, the French Riviera (Cannes, Saint-Tropez), London and Barcelona, for couples from New York, Miami and Los Angeles. Check your date.','Photo et film de mariage haut de gamme à Paris, Cannes, Saint-Tropez, Londres, Barcelone, New York, Miami et Los Angeles. Une seule équipe. Vérifiez votre date.','Foto y cine de bodas de lujo en París, Cannes, Saint-Tropez, Londres, Barcelona, Nueva York, Miami y Los Ángeles. Un solo equipo. Consulta tu fecha.'],
+    igK:['Follow along','Suivez-nous','Síguenos'],
+    igP:['Our latest weddings, the moments in between, and the places we love. Our DMs are open too.','Nos derniers mariages, les instants entre deux et les lieux que l’on aime. Nos DM sont ouverts aussi.','Nuestras últimas bodas, los momentos intermedios y los lugares que amamos. También respondemos por DM.'],
+    igB:['Follow us on Instagram','Nous suivre sur Instagram','Síguenos en Instagram'],
     nHow:['How it works','Comment ça se passe','Cómo funciona'],
     heroB1:['See the collections','Voir les collections','Ver las colecciones'],
     hwH:['How it <em>works</em>','Comment ça <em>se passe</em>','Cómo <em>funciona</em>'], hwK:['Four simple steps','Quatre étapes simples','Cuatro pasos sencillos'],
